@@ -1,0 +1,143 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    overflow:hidden;
+}
+
+/* APP WRAPPER FIX (important) */
+.app{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    width:100%;
+    height:100vh;
+}
+
+/* CALCULATOR */
+.calculator{
+    width:360px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(18px);
+    border-radius:30px;
+    padding:25px;
+    box-shadow:0 15px 40px rgba(0,0,0,.45);
+    z-index:1;
+}
+
+/* DISPLAY */
+#display{
+    width:100%;
+    height:80px;
+    border:none;
+    outline:none;
+    border-radius:20px;
+    padding:20px;
+    font-size:32px;
+    text-align:right;
+    background:rgba(255,255,255,.12);
+    color:white;
+    margin-bottom:20px;
+    box-shadow:0 0 15px rgba(0,122,255,.35);
+}
+
+/* BUTTON GRID */
+.buttons{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+/* BUTTON STYLE */
+button{
+    height:70px;
+    border:none;
+    border-radius:50%;
+    font-size:24px;
+    cursor:pointer;
+    color:white;
+    background:rgba(255,255,255,.15);
+    transform:scale(1);
+    transition:0.2s ease;
+}
+
+/* PRESS EFFECT */
+button:active{
+    transform:scale(0.92);
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+/* OPERATORS */
+.operator{
+    background:#ff9500;
+}
+
+.equal{
+    background:#007aff;
+}
+
+.clear{
+    background:#ff3b30;
+}
+
+/* ZERO BUTTON FIX */
+.zero{
+    grid-column:span 2;
+    border-radius:40px;
+}
+
+/* SPLASH SCREEN FIX */
+#splash{
+    position:fixed;
+    inset:0;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+    transition:opacity .5s ease;
+}
+
+/* LOGO ANIMATION */
+.logo{
+    font-size:70px;
+    animation:pop 1s ease;
+}
+
+#splash h1{
+    color:white;
+    margin-top:15px;
+    font-size:34px;
+    letter-spacing:2px;
+}
+
+/* ANIMATION */
+@keyframes pop{
+    0%{
+        transform:scale(.5);
+        opacity:0;
+    }
+    100%{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+/* HIDE SPLASH AFTER LOAD (JS will toggle this) */
+.hide{
+    opacity:0;
+    pointer-events:none;
+}
